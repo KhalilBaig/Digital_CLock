@@ -1,0 +1,136 @@
+/* ===== Wallpaper Digital Clock (Glow Frame Edition) ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #000000, #001133, #002244, #003366);
+    background-size: 300% 300%;
+    animation: gradientMove 15s ease infinite;
+    font-family: 'Courier New', monospace;
+    color: #00ffcc;
+    overflow: hidden;
+}
+
+/* background animation */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Glow ring behind the clock */
+.glow-ring {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 255, 204, 0.2) 0%, transparent 70%);
+    box-shadow:
+        0 0 50px rgba(0, 255, 204, 0.4),
+        0 0 100px rgba(0, 255, 204, 0.2),
+        0 0 150px rgba(0, 255, 204, 0.1);
+    animation: ringPulse 6s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes ringPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 0.6;
+    }
+}
+
+#container {
+    position: relative;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(0, 255, 204, 0.5);
+    padding: 35px 50px;
+    border-radius: 20px;
+    box-shadow:
+        0 0 30px rgba(0, 255, 204, 0.4),
+        inset 0 0 15px rgba(0, 255, 204, 0.1);
+    backdrop-filter: blur(8px);
+    z-index: 1;
+}
+
+h2 {
+    margin-bottom: 15px;
+    font-size: 24px;
+    color: #ccfff0;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow:
+        0 0 10px rgba(0, 255, 204, 0.7),
+        0 0 30px rgba(0, 255, 204, 0.4);
+}
+
+/* Clock digits styling */
+#clock {
+    font-size: 70px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    margin-bottom: 15px;
+    color: #00ffe0;
+    text-shadow:
+        0 0 10px #00ffe0,
+        0 0 20px #00ffe0,
+        0 0 30px rgba(0, 255, 204, 0.4);
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0% {
+        text-shadow: 0 0 12px #00ffe0, 0 0 25px rgba(0, 255, 204, 0.3);
+    }
+
+    50% {
+        text-shadow: 0 0 25px #00ffe0, 0 0 55px rgba(0, 255, 204, 0.6);
+    }
+
+    100% {
+        text-shadow: 0 0 12px #00ffe0, 0 0 25px rgba(0, 255, 204, 0.3);
+    }
+}
+
+/* Date text styling */
+#date {
+    font-size: 20px;
+    color: #bfffea;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.4);
+}
+
+/* Floating motion to keep wallpaper alive */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+#container {
+    animation: float 6s ease-in-out infinite;
+}
